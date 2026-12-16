@@ -5,12 +5,11 @@
   3) Edite PROGRAMS, NEWS e HISTORY para atualizar o conteúdo.
 */
 const CONFIG = {
-  REQUEST_EMAIL: "", // Ex.: contato@seudominio.com
+  REQUEST_EMAIL: "lucasbentobernardo@gmail.com", // Ex.: contato@seudominio.com
 };
 
 const PROGRAMS = [
-  ["Segunda a sexta", "—", "Programação musical", "Super Bros Radio"],
-  ["Quinta-feira", "—", "Especial de rock brasileiro", "Em breve"],
+  ["Segunda a sexta", "—", "musica e locução", "Super Bros Radio"],
   ["Sábado e domingo", "—", "Seleção da semana", "Super Bros Radio"],
 ];
 
