@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d20">
+  <meta name="description" content="Super Bros Radio — música, informação e entretenimento. Ouça ao vivo.">
+  <title>Super Bros Radio</title>
+  <style>
+    :root{--bg:#100b16;--panel:#1b1324;--panel2:#241831;--purple:#a855f7;--purple2:#7e22ce;--text:#faf7ff;--muted:#b9a9c8;--line:#392849;--max:1120px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none} button,input,textarea{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#100b16ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--purple2));display:grid;place-items:center;font-size:22px}
+    .brand small{display:block;color:#cda8f4;font-size:10px;letter-spacing:.28em;margin-top:-3px}
+    nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a:hover{color:#fff}
+    .live-pill{border:1px solid #69369a;color:#e4c9ff;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.12em}
+    .hero{padding:72px 0 46px;background:radial-gradient(ellipse at 75% 25%,#54227b55,transparent 45%),linear-gradient(180deg,#1a1024 0%,var(--bg) 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .eyebrow{color:#d8b4fe;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.accent{color:#c084fc}
+    .lead{color:var(--muted);max-width:540px;font-size:18px}
+    .player{background:linear-gradient(145deg,#2b1b3b,#1a1223);border:1px solid #503365;border-radius:24px;padding:26px;box-shadow:0 22px 70px #0006}
+    .player-top{display:flex;justify-content:space-between;align-items:center;color:#d8b4fe;font-size:11px;font-weight:800;letter-spacing:.14em}
+    .equalizer{display:flex;align-items:end;gap:4px;height:48px;margin:24px 0}.equalizer i{width:5px;border-radius:5px;background:linear-gradient(var(--purple),#d8b4fe);height:var(--h);opacity:.85}
+    .track{font-size:21px;font-weight:850;margin:0}.sub{color:var(--muted);font-size:13px;margin:3px 0 20px}
+    .player-controls{display:flex;align-items:center;gap:14px}.play{width:58px;height:58px;border:0;border-radius:50%;background:var(--purple);color:white;font-size:22px;cursor:pointer;box-shadow:0 8px 24px #9333ea55}.play:hover{background:#c084fc}
+    .status{font-size:12px;color:var(--muted)}.status strong{color:#d8b4fe}
+    .caster-player{margin-top:18px;min-height:76px;width:100%;overflow:hidden}.caster-player .cstrEmbed{width:100%}
+    .notice{font-size:12px;color:#cbb8d9;margin-top:12px}
+    section{padding:66px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:5px 0}.muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card .tag{font-size:11px;color:#d8b4fe;font-weight:800;letter-spacing:.12em}.card h3{margin:9px 0 5px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .schedule{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.schedule th,.schedule td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line)}.schedule th{font-size:11px;color:#d8b4fe;letter-spacing:.12em}.schedule td{font-size:14px}.schedule tr:last-child td{border:0}
+    .history-list{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;gap:18px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.history-item small{color:var(--muted)}
+    .request-box{background:linear-gradient(135deg,#28183a,#191120);border:1px solid #55366c;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    form{display:grid;gap:12px}input,textarea{width:100%;background:#120d19;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:none}input:focus,textarea:focus{border-color:var(--purple)}textarea{min-height:100px;resize:vertical}
+    .btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:11px;padding:13px 18px;background:var(--purple);color:#fff;font-weight:800;cursor:pointer}.btn:hover{background:#9333ea}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){nav{display:none}.hero{padding:48px 0 28px}.hero-grid,.request-box{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.section-head{display:block}.schedule th,.schedule td{padding:12px 10px;font-size:12px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#inicio"><span class="logo">♫</span><span>SUPER BROS<small>RADIO</small></span></a>
+  <nav><a href="#programacao">Programação</a><a href="#noticias">Notícias</a><a href="#historico">Tocou na rádio</a><a href="#pedidos">Peça sua música</a></nav>
+  <span class="live-pill">● NO AR</span>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Sua frequência na internet</div><h1>Música que<br><span class="accent">conecta.</span></h1>
+    <p class="lead">A Super Bros Radio reúne música, informação e entretenimento em uma programação feita para acompanhar você.</p>
+  </div>
+  <div class="player">
+    <div class="player-top"><span>SUPER BROS RADIO</span><span>● AO VIVO</span></div>
+    <div class="equalizer" aria-hidden="true">
+      <i style="--h:22%"></i><i style="--h:52%"></i><i style="--h:78%"></i><i style="--h:40%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:32%"></i><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:28%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:38%"></i><i style="--h:68%"></i>
+    </div>
+    <p class="track">A rádio está esperando por você</p><p class="sub" id="track-sub">Transmissão oficial da Super Bros Radio</p>
+    <div class="caster-player">
+      <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="f582f291-ae96-4eda-ac92-212e9b1031dc" data-theme="dark" data-color="6C2BDD" data-channelId="" data-rendered="false">
+        <a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a>
+      </div>
+    </div>
+    <p class="notice">Player oficial incorporado do Caster.fm. A transmissão continua hospedada no servidor da rádio.</p>
+  </div>
+</div></section>
+
+<section id="programacao"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Na sintonia</div><h2>Programação</h2><p class="muted">Confira os programas da Super Bros Radio.</p></div></div>
+  <table class="schedule"><thead><tr><th>DIA</th><th>HORÁRIO</th><th>PROGRAMA</th><th>APRESENTAÇÃO</th></tr></thead><tbody id="schedule-body">
+    <tr><td>Segunda a sexta</td><td>—</td><td>Programação musical</td><td>Super Bros Radio</td></tr>
+    <tr><td>Quinta-feira</td><td>—</td><td>Especial de rock brasileiro</td><td>Em breve</td></tr>
+    <tr><td>Sábado e domingo</td><td>—</td><td>Seleção da semana</td><td>Super Bros Radio</td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="noticias"><div class="wrap">
+  <div class="eyebrow">Fique por dentro</div><h2>Notícias & novidades</h2><p class="muted">Novidades da rádio, música e cultura.</p>
+  <div class="cards" id="news-cards">
+    <article class="card"><span class="tag">SUPER BROS</span><h3>Novidades em breve</h3><p>Este espaço será atualizado com notícias e novidades da emissora.</p></article>
+    <article class="card"><span class="tag">MÚSICA</span><h3>Em sintonia</h3><p>Conteúdos especiais, lançamentos e histórias da música.</p></article>
+    <article class="card"><span class="tag">PROGRAMAÇÃO</span><h3>Fique ligado</h3><p>Acompanhe os próximos programas e especiais.</p></article>
+  </div>
+</div></section>
+
+<section id="historico"><div class="wrap">
+  <div class="eyebrow">Últimas faixas</div><h2>O que tocou na rádio</h2><p class="muted">Histórico de músicas — pode ser integrado à fonte de metadados do streaming.</p>
+  <div class="history-list" id="history-list">
+    <div class="history-item"><span>Histórico de reprodução</span><small>Aguardando integração</small></div>
+    <div class="history-item"><span>Nome da música e artista</span><small>—</small></div>
+    <div class="history-item"><span>Nome da música e artista</span><small>—</small></div>
+  </div>
+</div></section>
+
+<section id="pedidos"><div class="wrap">
+  <div class="eyebrow">Você escolhe a próxima</div><h2>Peça sua música</h2><p class="muted">Envie seu pedido para a equipe da Super Bros Radio.</p>
+  <div class="request-box"><div><h3>Faça parte da programação.</h3><p class="muted">Preencha o formulário. O botão abrirá seu aplicativo de e-mail com o pedido pronto para enviar.</p></div>
+    <form id="request-form"><input id="listener" placeholder="Seu nome" required><input id="song" placeholder="Música e artista" required><textarea id="message" placeholder="Deixe uma mensagem (opcional)"></textarea><button class="btn" type="submit">Enviar pedido musical ↗</button><small class="muted" id="form-note">Configure o e-mail da rádio no arquivo script.js.</small></form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Super Bros Radio. Todos os direitos reservados.</span><span>Sua frequência na internet.</span></div></footer>
+<script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+<script src="script.js"></script>
+</body></html>
